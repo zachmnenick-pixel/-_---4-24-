@@ -1,0 +1,112 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+
+<body>
+    <header class="header">
+        <div class="primary-header">
+            <div class="container">
+                <nav id="primary-nav">
+                    <a href="{% url 'homepage' %}">Home</a>
+                    <a href="#">About</a>
+                    <a href="#">FAQ</a>
+                    <a href="#">Conact us</a>
+                </nav>
+                <nav class="social-nav">
+                    <a href="https://www.threads.com/?hl=en">
+                        <img src="{% static 'img/Threads.svg' %}" alt="">
+                    </a>
+                    <a href="https://web.telegram.org/a/">
+                        <img src="{% static 'img/Telegram.svg' %}" alt="">
+                    </a>
+                    <a href="https://www.instagram.com/">
+                        <img src="{% static 'img/Instagram.svg' %}" alt="">
+                    </a>
+                </nav>
+                <button class="burger" id="burger-btn" onclick="toggleMenu()">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </div>
+        <div class="secondary-header">
+            <div class="container">
+                <div class="container-fluid">
+                    <a href="{% url 'admin:index' %}"><img src="{% static 'img/login.svg' %}" alt="">
+                        <span>Login</span>
+                    </a>
+                    <a href="{% url 'homepage' %}">
+                        <img src="{% static 'img/logo.svg' %}" alt="">
+                    </a>
+                    <a href="#">
+                        <img src="{% static 'img/call.svg' %}" alt="">
+                        <span>+7 777 123 45 67</span>
+                    </a>
+                </div>
+            </div>
+            <div class="container">
+                <div class="third-header">
+                    <div class="container-fluid">
+                        <nav id="category-nav">
+                            <a href="{% url 'all_news_page' %}">All news</a>
+                            {% for category in categories %}
+                            <a href="{% url 'news_category' pk=category.pk %}">{{ category.name }}</a>
+                            {% endfor %}
+                        </nav>
+                        <a href="{% url 'search_page' %}">
+                            <img src="{% static 'img/search.svg' %}" alt="">
+                            <span>Search</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+            <div class="burger-menu" id="burger-menu">
+                <button class="burger-close" onclick="toggleMenu()">✕</button>
+                <nav>
+                    <a href="{% url 'homepage' %}">Home</a>
+                    <a href="#">About</a>
+                    <a href="#">FAQ</a>
+                    <a href="#">Contact us</a>
+                    <hr>
+                    <a href="{% url 'all_news_page' %}">All news</a>
+                    {% for category in categories %}
+                    <a href="{% url 'news_category' pk=category.pk %}">{{ category.name }}</a>
+                    {% endfor %}
+                    <hr>
+                    <a href="{% url 'search_page' %}">Search</a>
+                    <a href="{% url 'admin:index' %}">Login</a>
+                </nav>
+            </div>
+    </header>
+
+    <main class="container">
+        {% block content %}
+        {% endblock %}
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <a href="{% url 'homepage' %}"><img src="{% static 'img/logo-white.svg' %}" alt=""></a>
+            <p>&copy;TOO Qaznews 2026, All rights reserved.</p>
+        </div>
+    </footer>
+
+<script>
+    function toggleMenu() {
+        document.getElementById('burger-menu').classList.toggle('open');
+        document.getElementById('burger-btn').classList.toggle('open');
+    }
+</script>
+</body>
+</html>
